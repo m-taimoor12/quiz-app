@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainBlitz — Quiz App</title>
+  <meta name="description" content="Timed trivia quiz with categories, difficulty levels, answer review and a local leaderboard." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="app">
+    <!-- Start screen -->
+    <section id="startScreen" class="screen active">
+      <div class="logo">🧠</div>
+      <h1>BrainBlitz</h1>
+      <p class="tagline">Test your knowledge against the clock.</p>
+
+      <form id="setupForm" class="setup">
+        <label>Your name
+          <input type="text" id="playerName" maxlength="20" placeholder="Player" autocomplete="nickname" />
+        </label>
+        <label>Category
+          <select id="category">
+            <option value="any">Any category</option>
+            <option value="9">General Knowledge</option>
+            <option value="18">Computers</option>
+            <option value="17">Science &amp; Nature</option>
+            <option value="23">History</option>
+            <option value="22">Geography</option>
+            <option value="21">Sports</option>
+            <option value="11">Film</option>
+            <option value="19">Mathematics</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Difficulty
+            <select id="difficulty">
+              <option value="any">Mixed</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label>Questions
+            <select id="amount">
+              <option>5</option>
+              <option selected>10</option>
+              <option>15</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn primary big" id="startBtn">Start quiz ▶</button>
+        <p class="hint">15 seconds per question · faster answers earn bonus points</p>
+      </form>
+
+      <div class="leaderboard">
+        <h2>🏆 Leaderboard</h2>
+        <ol id="leaderboard"></ol>
+        <p id="noScores" class="muted">No scores yet — be the first!</p>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="loadingScreen" class="screen">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading questions…</p>
+    </section>
+
+    <!-- Quiz screen -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top">
+        <span id="qCounter" class="pill">1 / 10</span>
+        <span id="qCategory" class="pill soft">General</span>
+        <span id="score" class="pill score">0 pts</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <div class="timer" aria-label="Time left">
+        <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" class="track"/><circle cx="22" cy="22" r="20" id="timerRing" class="ring"/></svg>
+        <span id="timerText">15</span>
+      </div>
+
+      <h2 id="question" class="question" aria-live="polite"></h2>
+      <div id="answers" class="answers"></div>
+
+      <div class="quiz-bottom">
+        <span id="feedback" class="feedback" role="status"></span>
+        <button id="nextBtn" class="btn primary" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- Result screen -->
+    <section id="resultScreen" class="screen">
+      <div id="resultEmoji" class="logo">🎉</div>
+      <h1 id="resultTitle">Great job!</h1>
+      <div class="result-ring">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" id="resultRing" class="ring"/></svg>
+        <div><strong id="resultPct">0%</strong><span id="resultCorrect">0 / 0 correct</span></div>
+      </div>
+      <div class="stats">
+        <div><strong id="resultScore">0</strong><span>Points</span></div>
+        <div><strong id="resultTime">0s</strong><span>Avg. time</span></div>
+        <div><strong id="resultStreak">0</strong><span>Best streak</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn primary" id="playAgain">Play again</button>
+        <button class="btn ghost" id="toggleReview">Review answers</button>
+        <button class="btn ghost" id="homeBtn">Home</button>
+      </div>
+      <ol id="review" class="review hidden"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">Questions from <a href="https://opentdb.com" target="_blank" rel="noopener">Open Trivia DB</a> (CC BY-SA 4.0) · Built by <a href="https://github.com/m-taimoor12">m-taimoor12</a></footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+// Offline fallback question bank, used when Open Trivia DB can't be reached.
+// Shape: [categoryId, categoryName, difficulty, question, correctAnswer, [wrong answers]]
+window.FALLBACK_QUESTIONS = [
+  ["9", "General Knowledge", "easy", "How many continents are there on Earth?", "7", ["5", "6", "8"]],
+  ["9", "General Knowledge", "easy", "Which colour do you get by mixing blue and yellow?", "Green", ["Purple", "Orange", "Brown"]],
+  ["9", "General Knowledge", "medium", "How many minutes are in a full day?", "1440", ["1240", "1400", "1640"]],
+  ["9", "General Knowledge", "medium", "What is the national language of Pakistan?", "Urdu", ["Punjabi", "English", "Sindhi"]],
+  ["18", "Computers", "easy", "What does \"HTML\" stand for?", "HyperText Markup Language", ["HighText Machine Language", "Hyperlink and Text Markup Language", "Home Tool Markup Language"]],
+  ["18", "Computers", "easy", "Which company created the JavaScript language?", "Netscape", ["Microsoft", "Sun Microsystems", "Oracle"]],
+  ["18", "Computers", "medium", "What is the time complexity of binary search?", "O(log n)", ["O(n)", "O(n log n)", "O(1)"]],
+  ["18", "Computers", "medium", "Which data structure works on the LIFO principle?", "Stack", ["Queue", "Linked list", "Heap"]],
+  ["18", "Computers", "hard", "Which HTTP status code means \"Too Many Requests\"?", "429", ["403", "418", "503"]],
+  ["18", "Computers", "hard", "In Git, which command combines a branch's commits on top of another branch by rewriting history?", "git rebase", ["git merge", "git cherry", "git stash"]],
+  ["17", "Science & Nature", "easy", "What gas do plants absorb from the air?", "Carbon dioxide", ["Oxygen", "Nitrogen", "Helium"]],
+  ["17", "Science & Nature", "easy", "What is the chemical symbol for water?", "H2O", ["O2", "CO2", "HO"]],
+  ["17", "Science & Nature", "medium", "Which planet is known as the Red Planet?", "Mars", ["Jupiter", "Venus", "Mercury"]],
+  ["17", "Science & Nature", "hard", "What is the powerhouse of the cell?", "Mitochondria", ["Ribosome", "Nucleus", "Golgi apparatus"]],
+  ["23", "History", "easy", "In which year did Pakistan gain independence?", "1947", ["1940", "1950", "1956"]],
+  ["23", "History", "medium", "Who was the first person to walk on the Moon?", "Neil Armstrong", ["Buzz Aldrin", "Yuri Gagarin", "Michael Collins"]],
+  ["23", "History", "hard", "The ancient city of Mohenjo-daro belonged to which civilisation?", "Indus Valley", ["Mesopotamian", "Egyptian", "Persian"]],
+  ["22", "Geography", "easy", "What is the capital of Japan?", "Tokyo", ["Osaka", "Kyoto", "Seoul"]],
+  ["22", "Geography", "medium", "Which is the second-highest mountain in the world?", "K2", ["Kangchenjunga", "Lhotse", "Nanga Parbat"]],
+  ["22", "Geography", "medium", "Which river is the longest in the world?", "Nile", ["Amazon", "Yangtze", "Indus"]],
+  ["21", "Sports", "easy", "How many players are on a cricket team on the field?", "11", ["9", "10", "12"]],
+  ["21", "Sports", "medium", "In which year did Pakistan win the Cricket World Cup?", "1992", ["1987", "1996", "1999"]],
+  ["11", "Film", "medium", "Which film won the first-ever Academy Award for Best Picture?", "Wings", ["Sunrise", "The Jazz Singer", "Metropolis"]],
+  ["19", "Mathematics", "easy", "What is 12 × 12?", "144", ["124", "132", "154"]],
+  ["19", "Mathematics", "medium", "What is the value of π rounded to two decimal places?", "3.14", ["3.12", "3.16", "3.41"]],
+  ["19", "Mathematics", "hard", "What is the derivative of x³?", "3x²", ["x²", "3x", "x⁴/4"]],
+].map(([categoryId, category, difficulty, question, correct, incorrect]) => ({
+  categoryId, category, difficulty, question, correct, incorrect,
+}));
